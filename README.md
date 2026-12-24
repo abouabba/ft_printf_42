@@ -1,111 +1,82 @@
-ft_printf
+# ft_printf
 
-A custom implementation of the standard C library function printf().
+A custom implementation of the C standard library's `printf()` function, built as part of the 1337 / 42 Network curriculum.
 
-📖 About
+## Overview
 
-ft_printf is a project from the 42 curriculum that consists of recreating the behavior of the standard C printf() function.
+This project explores formatted output at a low level in C. It uses variadic arguments and dedicated conversion functions to print characters, strings, integers, hexadecimal values and memory addresses.
 
-The goal is to understand variadic functions in C, string formatting, type conversions, and memory management while building a reusable output function from scratch.
+## Supported conversions
 
-This project provides a deeper understanding of how formatted output works internally.
+| Specifier | Output |
+| --- | --- |
+| `%c` | Character |
+| `%s` | String |
+| `%p` | Pointer address |
+| `%d`, `%i` | Signed decimal integer |
+| `%u` | Unsigned decimal integer |
+| `%x`, `%X` | Lowercase or uppercase hexadecimal |
+| `%%` | Literal percent sign |
 
-🚀 Features
-Custom implementation of printf().
-Handling of variadic arguments using va_list.
-Formatted output for different data types.
-Character and string manipulation.
-Decimal and unsigned integer conversion.
-Hexadecimal number formatting.
-Pointer address formatting.
-Uppercase and lowercase hexadecimal output.
-📂 Project Structure
-text
-ft_printf/
-│
-├── Makefile
-├── ft_printf.c
-├── ft_printf.h
-├── ft_putchar.c
-├── ft_puthex.c
-├── ft_puthexupper.c
-├── ft_putnbr.c
-├── ft_putnbr_unsigned.c
-├── ft_putpointer.c
-└── ft_putstr.c
+## Build
 
-🔤 Supported Conversions
-Conversion	Description
-%c	Prints a single character
-%s	Prints a string
-%p	Prints a pointer address
-%d	Prints a decimal integer
-%i	Prints an integer
-%u	Prints an unsigned integer
-%x	Prints a hexadecimal number (lowercase)
-%X	Prints a hexadecimal number (uppercase)
-%%	Prints a percent sign
-🛠️ Compilation
+Requirements: a C compiler, `make` and `ar`.
 
-The project uses a Makefile to manage compilation.
-
-Clone the repository:
-
-bash
-git clone <repository-url>
-
-
-Navigate into the project directory:
-
-bash
-cd ft_printf
-
-
-Compile the library:
-
-bash
+```bash
+git clone https://github.com/abouabba/ft_printf_42.git
+cd ft_printf_42
 make
+```
 
+The Makefile builds the static library `libftprintf.a` using `-Wall -Wextra -Werror`.
 
-Check the Makefile for the available compilation and cleanup targets.
+## Example
 
-💻 Usage
+Create a separate file named `example.c`:
 
-Include the header file in your C program:
-
-c
-#include "ft_printf.h"
-
-
-Example:
-
-c
+```c
 #include "ft_printf.h"
 
 int main(void)
 {
-    ft_printf("Hello, World!\n");
-    ft_printf("Number: %d\n", 42);
-    ft_printf("String: %s\n", "ft_printf");
-    ft_printf("Hexadecimal: %x\n", 255);
+    ft_printf("Hello, %s!\n", "world");
+    ft_printf("Decimal: %d, hexadecimal: %x\n", 42, 255);
     return (0);
 }
+```
 
-🎯 Learning Objectives
+Compile and run it against the library:
 
-Through this project, I developed my understanding of:
+```bash
+cc -Wall -Wextra -Werror example.c libftprintf.a -o example
+./example
+```
 
-Variadic functions and argument handling in C.
-The stdarg.h library (va_start, va_arg, va_end).
-String manipulation and character output.
-Number conversion between different bases.
-Pointer representation and hexadecimal formatting.
-Modular programming and code organization.
-Memory management and efficient coding practices.
-👨‍💻 Author
+## Project structure
 
-abouabba
+- `ft_printf.c` — format parsing and argument dispatch.
+- `ft_printf.h` — public declarations.
+- `ft_putchar.c`, `ft_putstr.c` — character and string output.
+- `ft_putnbr.c`, `ft_putunsigned.c` — decimal conversion.
+- `ft_puthex.c`, `ft_puthexupper.c`, `ft_putpointer.c` — hexadecimal and pointer output.
+- `Makefile` — compilation and library management.
 
-42 Network Student
+## Makefile targets
 
-This project was developed as part of the 42 curriculum.
+| Command | Purpose |
+| --- | --- |
+| `make` | Build the static library |
+| `make clean` | Remove object files |
+| `make fclean` | Remove object files and the library |
+| `make re` | Rebuild from scratch |
+
+## Skills practiced
+
+- Variadic functions and `<stdarg.h>`
+- Format-string parsing and number conversion
+- Modular C programming and static libraries
+- Low-level output and compiler warnings
+
+## Author
+
+[Abdessamad Bouabbadi](https://github.com/abouabba) — 1337 / 42 Network.
